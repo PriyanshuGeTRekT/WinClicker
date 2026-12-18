@@ -1,5 +1,7 @@
 # WinClicker - Free Auto Clicker for Windows
 
+[![Total downloads](https://img.shields.io/github/downloads/PriyanshuGeTRekT/WinClicker/total?label=downloads&color=30D158)](https://github.com/PriyanshuGeTRekT/WinClicker/releases)
+
 **WinClicker is a free, open-source auto clicker for Windows 10 and 11.** It's a single 60 KB `.exe` with no installer, no ads and no dependencies - and unlike most auto clickers it can **click in the background inside a specific window** (a Chrome tab, a game, a form) while you keep using your mouse and keyboard for everything else.
 
 [**⬇ Download WinClicker.exe**](../../releases/latest) · [Website](https://priyanshugetrekt.github.io/WinClicker/) · [Report a bug](../../issues)
