@@ -1,4 +1,4 @@
-﻿@echo off
+@echo off
 rem Builds WinClicker.exe with the C# compiler that ships with Windows (.NET Framework 4.x).
 setlocal
 set FW=%WINDIR%\Microsoft.NET\Framework64\v4.0.30319

@@ -1,0 +1,28 @@
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # build.bat uses the C# compiler that ships with Windows (.NET Framework 4.x), so there is nothing to set up.
+      - name: Build
+        shell: cmd
+        run: call .\build.bat
+
+      - name: Upload WinClicker.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: WinClicker
+          path: WinClicker.exe
+          if-no-files-found: error
