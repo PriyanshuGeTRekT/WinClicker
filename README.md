@@ -7,7 +7,7 @@
 **Free auto clicker and key presser for Windows 10 and 11 that works in the background.**<br>
 Click or press a key again and again, hold it down, or record your mouse and keyboard and replay it. One small file, no install.
 
-**[Download](https://github.com/PriyanshuGeTRekT/WinClicker/releases/latest/download/WinClicker.exe)** · [Video guide](https://youtu.be/zKsy6Z8fGRA) · [Website](https://priyanshugetrekt.github.io/WinClicker/) · [FAQ](#faq) · [Report a bug](https://github.com/PriyanshuGeTRekT/WinClicker/issues/new?template=bug_report.yml)
+**[Download](https://github.com/PriyanshuGeTRekT/WinClicker/releases/latest/download/WinClicker.exe)** · [Video guide](https://youtu.be/HwxRp2zUWdY) · [Website](https://priyanshugetrekt.github.io/WinClicker/) · [FAQ](#faq) · [Report a bug](https://github.com/PriyanshuGeTRekT/WinClicker/issues/new?template=bug_report.yml)
 
 [![Latest release](https://img.shields.io/github/v/release/PriyanshuGeTRekT/WinClicker?style=flat-square&color=4CC2FF)](https://github.com/PriyanshuGeTRekT/WinClicker/releases/latest)
 [![Total downloads](https://img.shields.io/github/downloads/PriyanshuGeTRekT/WinClicker/total?style=flat-square&color=4CC2FF)](https://github.com/PriyanshuGeTRekT/WinClicker/releases)
@@ -59,7 +59,7 @@ It needs .NET Framework 4.8, which ships with Windows 10 (1903 or newer) and Win
 
 This guide shows version 1. Background clicking and the hotkeys work the same in 2.0; key pressing and recording are new.
 
-[<img src="https://img.youtube.com/vi/zKsy6Z8fGRA/maxresdefault.jpg" width="560" alt="Watch the video guide">](https://youtu.be/zKsy6Z8fGRA)
+[<img src="https://img.youtube.com/vi/HwxRp2zUWdY/maxresdefault.jpg" width="560" alt="Watch the video guide">](https://youtu.be/HwxRp2zUWdY)
 
 Prefer it short? Watch the Shorts: [Auto clicker that works in the background](https://youtube.com/shorts/gAdBhpjAWrY) · [One tiny file](https://youtube.com/shorts/7zJdFQIn_tI)
 
