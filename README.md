@@ -57,7 +57,7 @@ It needs .NET Framework 4.8, which ships with Windows 10 (1903 or newer) and Win
 
 ## Watch the guide
 
-This guide shows version 1. Background clicking and the hotkeys work the same in 2.0; key pressing and recording are new.
+How to press or hold any key automatically, set the speed, and send keys to a window in the background.
 
 [<img src="https://img.youtube.com/vi/HwxRp2zUWdY/maxresdefault.jpg" width="560" alt="Watch the video guide">](https://youtu.be/HwxRp2zUWdY)
 
