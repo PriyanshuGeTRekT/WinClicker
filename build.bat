@@ -7,4 +7,4 @@ cd /d "%~dp0"
   /win32manifest:app.manifest ^
   /resource:Main.xaml,Main.xaml /resource:Toast.xaml,Toast.xaml ^
   /lib:"%FW%\WPF" /r:PresentationFramework.dll /r:PresentationCore.dll /r:WindowsBase.dll /r:System.Xaml.dll ^
-  App.cs
+  App.cs Macro.cs

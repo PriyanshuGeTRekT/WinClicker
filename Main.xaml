@@ -210,6 +210,7 @@
                     HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2,0,0,0"/>
             </Border>
             <TextBlock Text="WinClicker" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" Margin="10,0,0,0"/>
+            <TextBlock Text="2.0" FontSize="11.5" Foreground="#6F7690" VerticalAlignment="Center" Margin="7,2,0,0"/>
           </StackPanel>
           <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
             <Button x:Name="MinBtn" Style="{StaticResource TitleBtn}" ToolTip="Minimize">
@@ -222,7 +223,7 @@
         </Grid>
 
         <!-- status -->
-        <Border Style="{StaticResource Card}" Margin="0,10,0,0" Padding="18,14">
+        <Border Style="{StaticResource Card}" Margin="0,8,0,0" Padding="18,10">
           <Grid>
             <Grid.ColumnDefinitions>
               <ColumnDefinition Width="*"/>
@@ -233,7 +234,7 @@
                 <Ellipse x:Name="StatusDot" Width="8" Height="8" Fill="#5A6078" VerticalAlignment="Center"/>
                 <TextBlock x:Name="StatusText" Text="READY" Margin="7,0,0,0" FontSize="10.5" FontWeight="Bold" Foreground="#8A90A6"/>
               </StackPanel>
-              <TextBlock x:Name="CountText" Text="0" FontSize="34" FontWeight="Bold" Margin="0,2,0,0"/>
+              <TextBlock x:Name="CountText" Text="0" FontSize="30" FontWeight="Bold"/>
               <TextBlock x:Name="SubText" Text="clicks this run" Foreground="#8A90A6" FontSize="12"/>
             </StackPanel>
             <Button x:Name="MainBtn" Grid.Column="1" Style="{StaticResource Primary}" Background="{StaticResource Accent}"
@@ -247,6 +248,15 @@
         </Border>
 
         <StackPanel x:Name="SettingsPanel">
+          <Border Style="{StaticResource SegBox}" Margin="0,10,0,0" Background="#171A23">
+            <UniformGrid Rows="1">
+              <RadioButton x:Name="TabClick" GroupName="tab" Style="{StaticResource Seg}" Content="Click" IsChecked="True"/>
+              <RadioButton x:Name="TabKeys" GroupName="tab" Style="{StaticResource Seg}" Content="Press keys"/>
+              <RadioButton x:Name="TabRecord" GroupName="tab" Style="{StaticResource Seg}" Content="Record &amp; replay"/>
+            </UniformGrid>
+          </Border>
+
+          <StackPanel x:Name="ClickTab">
           <!-- target -->
           <TextBlock Text="TARGET" Style="{StaticResource Head}"/>
           <Border Style="{StaticResource Card}">
@@ -321,18 +331,8 @@
               <Grid>
                 <Grid.ColumnDefinitions>
                   <ColumnDefinition Width="*"/>
-                  <ColumnDefinition Width="96"/>
-                  <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-                <TextBlock Text="Interval between clicks" VerticalAlignment="Center" Margin="2,0,0,0"/>
-                <TextBox x:Name="IntervalBox" Grid.Column="1" Style="{StaticResource Input}" Text="100" TextAlignment="Right"/>
-                <TextBlock Text="ms" Grid.Column="2" Style="{StaticResource Muted}" Margin="8,0,2,0"/>
-              </Grid>
-              <Grid Margin="0,10,0,0">
-                <Grid.ColumnDefinitions>
-                  <ColumnDefinition Width="3*"/>
                   <ColumnDefinition Width="10"/>
-                  <ColumnDefinition Width="2*"/>
+                  <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
                 <Border Style="{StaticResource SegBox}">
                   <UniformGrid Rows="1">
@@ -345,11 +345,167 @@
                   <UniformGrid Rows="1">
                     <RadioButton x:Name="TypeSingle" GroupName="type" Style="{StaticResource Seg}" Content="Single" IsChecked="True"/>
                     <RadioButton x:Name="TypeDouble" GroupName="type" Style="{StaticResource Seg}" Content="Double"/>
+                    <RadioButton x:Name="TypeHold" GroupName="type" Style="{StaticResource Seg}" Content="Hold" ToolTip="Keeps the button pressed until you stop it"/>
                   </UniformGrid>
                 </Border>
               </Grid>
+              <Grid x:Name="ClickRate" Margin="0,10,0,0">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto"/>
+                  <ColumnDefinition Width="*"/>
+                  <ColumnDefinition Width="Auto"/>
+                  <ColumnDefinition Width="*"/>
+                  <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Every" Style="{StaticResource Muted}" Margin="2,0,8,0"/>
+                <TextBox x:Name="IntervalBox" Grid.Column="1" Style="{StaticResource Input}" Text="100" TextAlignment="Right" ToolTip="Milliseconds between clicks: 100 ms is 10 a second"/>
+                <TextBlock Text="ms    Stop after" Grid.Column="2" Style="{StaticResource Muted}" Margin="8,0,8,0"/>
+                <TextBox x:Name="LimitBox" Grid.Column="3" Style="{StaticResource Input}" TextAlignment="Right" ToolTip="Leave it empty to run until you stop it"/>
+                <TextBlock x:Name="LimitHint" Text="never" Grid.Column="3" Foreground="#6F7690" FontSize="14" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0" IsHitTestVisible="False"/>
+                <TextBlock Text="clicks" Grid.Column="4" Style="{StaticResource Muted}" Margin="8,0,2,0"/>
+              </Grid>
             </StackPanel>
           </Border>
+          </StackPanel>
+
+          <!-- press keys -->
+          <StackPanel x:Name="KeysTab" Visibility="Collapsed">
+            <TextBlock Text="KEY" Style="{StaticResource Head}"/>
+            <Border Style="{StaticResource Card}">
+              <StackPanel>
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="Key to press" VerticalAlignment="Center" Margin="2,0,14,0"/>
+                  <Button x:Name="KeyBtn" Grid.Column="1" Style="{StaticResource Ghost}" Content="Space" ToolTip="Click, then press the key or combination"/>
+                </Grid>
+                <Border Style="{StaticResource SegBox}" Margin="0,10,0,0">
+                  <UniformGrid Rows="1">
+                    <RadioButton x:Name="KeyRepeat" GroupName="keytype" Style="{StaticResource Seg}" Content="Press again and again" IsChecked="True"/>
+                    <RadioButton x:Name="KeyHold" GroupName="keytype" Style="{StaticResource Seg}" Content="Hold it down"/>
+                  </UniformGrid>
+                </Border>
+              <Grid x:Name="KeyRate" Margin="0,10,0,0">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto"/>
+                  <ColumnDefinition Width="*"/>
+                  <ColumnDefinition Width="Auto"/>
+                  <ColumnDefinition Width="*"/>
+                  <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Every" Style="{StaticResource Muted}" Margin="2,0,8,0"/>
+                <TextBox x:Name="KeyIntervalBox" Grid.Column="1" Style="{StaticResource Input}" Text="100" TextAlignment="Right" ToolTip="Milliseconds between presses: 100 ms is 10 a second"/>
+                <TextBlock Text="ms    Stop after" Grid.Column="2" Style="{StaticResource Muted}" Margin="8,0,8,0"/>
+                <TextBox x:Name="KeyLimitBox" Grid.Column="3" Style="{StaticResource Input}" TextAlignment="Right" ToolTip="Leave it empty to run until you stop it"/>
+                <TextBlock x:Name="KeyLimitHint" Text="never" Grid.Column="3" Foreground="#6F7690" FontSize="14" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0" IsHitTestVisible="False"/>
+                <TextBlock Text="presses" Grid.Column="4" Style="{StaticResource Muted}" Margin="8,0,2,0"/>
+              </Grid>
+              </StackPanel>
+            </Border>
+            <TextBlock Text="SEND IT TO" Style="{StaticResource Head}"/>
+            <Border Style="{StaticResource Card}">
+              <StackPanel>
+                <Border Style="{StaticResource SegBox}">
+                  <UniformGrid Rows="1">
+                    <RadioButton x:Name="KeyToActive" GroupName="keyto" Style="{StaticResource Seg}" Content="The app in front" IsChecked="True"/>
+                    <RadioButton x:Name="KeyToWindow" GroupName="keyto" Style="{StaticResource Seg}" Content="In a window"/>
+                  </UniformGrid>
+                </Border>
+                <Grid Margin="0,10,0,0" MinHeight="34">
+                  <TextBlock x:Name="KeyActiveNote" Style="{StaticResource Muted}" Margin="2,0,0,0" TextWrapping="Wrap"
+                             Text="Goes to whichever app you are using, like a real key."/>
+                  <StackPanel x:Name="KeyWindowPanel" Visibility="Collapsed">
+                  <Grid Height="34">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*"/>
+                      <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Background="#0F1117" BorderBrush="#2A2F40" BorderThickness="1" CornerRadius="9" Padding="10,0">
+                      <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border x:Name="KeyWindowDot" Width="8" Height="8" CornerRadius="4" Background="#5A6078" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="KeyWindowName" Text="No window picked yet" Margin="8,0,0,0" FontWeight="SemiBold"
+                                   Foreground="#8A90A6" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="KeyWindowPos" Margin="8,0,0,0" Foreground="#6F7690" VerticalAlignment="Center"/>
+                      </StackPanel>
+                    </Border>
+                    <Button x:Name="KeyPickWinBtn" Grid.Column="1" Style="{StaticResource Ghost}" Margin="12,0,0,0">
+                      <StackPanel Orientation="Horizontal">
+                        <Grid Width="14" Height="14" VerticalAlignment="Center">
+                          <Ellipse Stroke="#B9A8FF" StrokeThickness="1.4" Margin="2.5"/>
+                          <Path Data="M7,0 V4 M7,10 V14 M0,7 H4 M10,7 H14" Stroke="#B9A8FF" StrokeThickness="1.4"/>
+                        </Grid>
+                        <TextBlock Text="Pick on screen" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                      </StackPanel>
+                    </Button>
+                  </Grid>
+                    <TextBlock Foreground="#6F7690" FontSize="11.5" Margin="2,8,0,0" TextWrapping="Wrap"
+                               Text="Pick the text box or game area itself: it gets one click first, then the keys. Your keyboard stays free. Some games ignore keys in the background: use “The app in front” for those."/>
+                  </StackPanel>
+                </Grid>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+
+          <!-- record and replay -->
+          <StackPanel x:Name="RecordTab" Visibility="Collapsed">
+            <TextBlock Text="RECORDING" Style="{StaticResource Head}"/>
+            <Border Style="{StaticResource Card}">
+              <StackPanel>
+                <TextBlock x:Name="RecInfo" Text="Nothing recorded yet" FontWeight="SemiBold" Margin="2,0,0,10"/>
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                  </Grid.ColumnDefinitions>
+                  <Button x:Name="RecBtn" Style="{StaticResource Ghost}">
+                    <StackPanel Orientation="Horizontal">
+                      <Ellipse Width="10" Height="10" Fill="#FF5C7A" VerticalAlignment="Center"/>
+                      <TextBlock x:Name="RecBtnText" Text="Record" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                    </StackPanel>
+                  </Button>
+                  <Button x:Name="OpenBtn" Grid.Column="1" Style="{StaticResource Ghost}" Content="Open…" Margin="10,0,0,0"/>
+                  <Button x:Name="SaveBtn" Grid.Column="2" Style="{StaticResource Ghost}" Content="Save…" Margin="10,0,0,0"/>
+                </Grid>
+                <Grid Margin="0,10,0,0">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="Record and finish with" Style="{StaticResource Muted}" Margin="2,0,14,0"/>
+                  <Button x:Name="RecKeyBtn" Grid.Column="1" Style="{StaticResource Ghost}" Content="F8" ToolTip="Click, then press the new hotkey"/>
+                </Grid>
+                <TextBlock x:Name="RecNote" Foreground="#6F7690" FontSize="11.5" Margin="2,8,0,0" TextWrapping="Wrap"/>
+              </StackPanel>
+            </Border>
+            <TextBlock Text="REPLAY" Style="{StaticResource Head}"/>
+            <Border Style="{StaticResource Card}">
+              <StackPanel>
+                <Border Style="{StaticResource SegBox}">
+                  <UniformGrid Rows="1">
+                    <RadioButton x:Name="Speed05" GroupName="speed" Style="{StaticResource Seg}" Content="0.5x"/>
+                    <RadioButton x:Name="Speed1" GroupName="speed" Style="{StaticResource Seg}" Content="1x" IsChecked="True"/>
+                    <RadioButton x:Name="Speed2" GroupName="speed" Style="{StaticResource Seg}" Content="2x"/>
+                    <RadioButton x:Name="Speed5" GroupName="speed" Style="{StaticResource Seg}" Content="5x"/>
+                    <RadioButton x:Name="Speed10" GroupName="speed" Style="{StaticResource Seg}" Content="10x"/>
+                  </UniformGrid>
+                </Border>
+                <Grid Margin="0,10,0,0">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="110"/>
+                    <ColumnDefinition Width="Auto"/>
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="Stop after" VerticalAlignment="Center" Margin="2,0,0,0"/>
+                  <TextBox x:Name="RepeatBox" Grid.Column="1" Style="{StaticResource Input}" Text="1" TextAlignment="Right" ToolTip="Leave it empty to repeat until you stop it"/>
+                  <TextBlock x:Name="RepeatHint" Text="never" Grid.Column="1" Foreground="#6F7690" FontSize="14" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0" IsHitTestVisible="False"/>
+                  <TextBlock Text="replays" Grid.Column="2" Style="{StaticResource Muted}" Margin="8,0,2,0"/>
+                </Grid>
+              </StackPanel>
+            </Border>
+          </StackPanel>
 
           <!-- hotkeys -->
           <TextBlock Text="HOTKEYS" Style="{StaticResource Head}"/>
@@ -369,7 +525,7 @@
               </Grid>
               <CheckBox x:Name="AnyKey" Style="{StaticResource Switch}" Margin="2,12,2,0" IsChecked="True">
                 <StackPanel>
-                  <TextBlock Text="Any key press stops clicking"/>
+                  <TextBlock Text="Any key press stops it"/>
                   <TextBlock x:Name="AnyKeyNote" Text="Off = only the stop hotkey stops it" Foreground="#8A90A6" FontSize="11.5"/>
                 </StackPanel>
               </CheckBox>

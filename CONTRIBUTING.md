@@ -20,7 +20,7 @@ To regenerate the screenshots in `docs/`: `WinClicker.exe --shot docs`.
 
 ## Code style
 
-- C# with WPF. All code is in `App.cs`; the window and the popup are `Main.xaml` and `Toast.xaml`, embedded as resources and loaded at runtime.
+- C# with WPF. The app is in `App.cs`, recordings are in `Macro.cs`; the window and the popup are `Main.xaml` and `Toast.xaml`, embedded as resources and loaded at runtime.
 - The compiler that ships with Windows only supports C# 5, so no newer syntax (`$"..."`, `?.`, `nameof`, expression-bodied members).
 - No NuGet packages and no extra files. The exe should stay a single small file.
 - Four-space indentation, braces on their own line. Match the code around your change.
@@ -33,7 +33,9 @@ There is no automated test suite. Before opening a pull request, please check by
 
 - *Fixed location*, *Follow cursor* and *In a window* all click where they should.
 - In *In a window* mode, clicks still arrive when the target is behind another window, and your pointer doesn't move.
-- The start and stop hotkeys work, and *Any key press stops clicking* does what it says.
+- The start and stop hotkeys work, and *Any key press stops it* does what it says.
+- *Press keys* types and holds, and nothing stays pressed after you stop it or close the app.
+- A recording replays the same way, also after you save it and open it again.
 - Settings survive a restart.
 
 In the pull request, say which Windows version and which target apps you tested with.

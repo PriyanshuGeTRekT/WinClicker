@@ -13,6 +13,8 @@ Please tick what you actually ran.
 - [ ] `build.bat` builds without errors or new warnings
 - [ ] *Fixed location* and *Follow cursor* click where they should
 - [ ] *In a window* clicks a window that is behind another one, and the pointer doesn't move
+- [ ] *Press keys* types and holds, and nothing stays pressed afterwards
+- [ ] A recording replays the same way, also after saving and opening it
 - [ ] The start and stop hotkeys work
 - [ ] Settings survive a restart
 

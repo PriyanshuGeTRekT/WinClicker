@@ -4,7 +4,7 @@
 
 | Version | Supported |
 |---|---|
-| 1.0.x (latest release) | Yes |
+| 2.0.x (latest release) | Yes |
 | Older builds | No, please update to the latest release |
 
 ## Reporting a vulnerability
@@ -20,8 +20,10 @@ and a fix will be released before the details are made public. Credit is given i
 
 ## Scope
 
-WinClicker runs as your normal user (no admin rights) and has no network code. It sends mouse clicks, installs a
-low-level keyboard hook for its hotkeys while it is running, and writes one settings file, `%APPDATA%\WinClicker\settings.ini`.
+WinClicker runs as your normal user (no admin rights) and has no network code. It sends mouse clicks and key presses, installs a
+low-level keyboard hook for its hotkeys while it is running (and a mouse hook while you record), and writes one settings file,
+`%APPDATA%\WinClicker\settings.ini`. Recordings (`.wcmacro`) are only written where you save them. They hold everything you typed while
+recording, and replaying one presses whatever is in it, so only open files from people you trust.
 
 Release builds are not code-signed. Only download `WinClicker.exe` from this repository's
 [Releases page](https://github.com/PriyanshuGeTRekT/WinClicker/releases).
